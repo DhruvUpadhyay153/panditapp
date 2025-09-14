@@ -6,8 +6,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
-import 'package:panditapp/LoginScreen.dart';
-import 'package:panditapp/RegisterScreen.dart';
+import 'package:panditapp/view/LoginScreen.dart';
+import 'package:panditapp/view/RegisterScreen.dart';
 
 
 class SplashScreen extends StatefulWidget {
@@ -23,10 +23,10 @@ class _SplashScreenState extends State<SplashScreen> {
     // TODO: implement initState
     super.initState();
     Timer(Duration(seconds: 2), () {
+      Get.off(()=> Loginscreen());
 
-      Navigator.push(context,
-          MaterialPageRoute(builder: (context) => registerscreen()));
-      Get.snackbar('Welcome', 'Register Yourself',backgroundColor: Colors.orangeAccent);
+
+
     });
   }
   @override
