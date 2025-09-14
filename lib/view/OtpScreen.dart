@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:pin_code_fields/pin_code_fields.dart';
+
 
 class OtpScreen extends StatefulWidget {
   const OtpScreen({super.key});
@@ -84,27 +86,33 @@ class _OtpScreenState extends State<OtpScreen> {
               SizedBox(height: 40.h),
 
               // 🔹 OTP Input Fields
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: List.generate(
-                  6,
-                      (index) => SizedBox(
-                    width: 50.w,
-                    child: TextField(
-                      textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 20.sp),
-                      keyboardType: TextInputType.number,
-                      maxLength: 1,
-                      decoration: InputDecoration(
-                        counterText: "",
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(10.r),
-                        ),
-                      ),
-                    ),
+              Padding(
+                padding: EdgeInsets.all(8.r),
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: PinCodeTextField(
+
+                    keyboardType: TextInputType.number,
+                    pinTheme: PinTheme(
+                        shape: PinCodeFieldShape.box,
+                        inactiveColor: Colors.black,
+                        inactiveBorderWidth: 1,
+                        selectedBorderWidth: 1,
+                        activeBorderWidth: 1,
+                        borderRadius: BorderRadius.circular(10)),
+                    appContext: context,
+                    length: 6,
+                    validator: (value) {
+                      if (value!.isEmpty) {
+                        return ' Enter Six Digit Code.';
+                      } else {
+                        return null;
+                      }
+                    },
                   ),
                 ),
               ),
+
               SizedBox(height: 30.h),
 
               // 🔹 Verify Button
